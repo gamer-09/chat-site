@@ -450,6 +450,26 @@
       color: #3d1f0a;
       border-color: rgba(194, 104, 16, .46);
     }
+    html.ptr29-christmas body.ptr29-christmas #load-older-btn {
+      background: rgba(20, 38, 74, .72);
+      color: #cfe0f8;
+      border-color: rgba(120, 180, 255, .26);
+    }
+    html.ptr29-christmas body.ptr29-christmas #load-older-btn:hover:not(:disabled) {
+      background: rgba(229, 53, 47, .22);
+      color: #ffe4e0;
+      border-color: rgba(255, 96, 96, .50);
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #load-older-btn {
+      background: rgba(255, 255, 255, .92);
+      color: #24405f;
+      border-color: rgba(24, 78, 140, .22);
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #load-older-btn:hover:not(:disabled) {
+      background: rgba(229, 53, 47, .14);
+      color: #6f0d13;
+      border-color: rgba(190, 30, 40, .46);
+    }
 
     .sys {
       color: #93c5fd;
@@ -3536,6 +3556,651 @@
     }
 
     /* ═══════════════════════════════════════════════════════════════════════
+       DECEMBER CHRISTMAS THEME  ·  active only during December
+       Added/removed by christmas.js. Every rule is scoped to
+       .ptr29-christmas, so outside the season the site is untouched.
+       The backdrop itself is a live 3D-projected canvas in christmas.js.
+       ═══════════════════════════════════════════════════════════════════════ */
+    html.ptr29-christmas {
+      color-scheme: dark !important;
+      background: #050b1c !important;
+      --bg: #050b1c !important;
+      --panel: #0a1430 !important;
+      --panel2: #101d40 !important;
+      --border: rgba(120, 180, 255, .26) !important;
+      --border-light: rgba(255, 96, 96, .38) !important;
+      --accent: #e5352f !important;
+      --accent-hover: #ff5a4d !important;
+      --accent2: #3fb96b !important;
+      --text: #eef5ff !important;
+      --text-muted: #b9cbe8 !important;
+      --text-dim: #8ba3c8 !important;
+      --danger: #ef4444 !important;
+      --danger-hover: #dc2626 !important;
+      --success: #4ade80 !important;
+      --warning: #fbbf24 !important;
+      --composer-bg: #08122a !important;
+      --composer-surface: #101d40 !important;
+    }
+    html.ptr29-christmas body.ptr29-christmas {
+      background: transparent !important;
+      color: var(--text) !important;
+    }
+
+    /* ── LIGHT "snowy daylight" palette ──────────────────────────────────
+       Mirrors the Halloween approach: the dark palette above is scoped to
+       html.ptr29-christmas only, so it would win inside light mode too and
+       clash with the light theme's own !important panel rules. Re-pointing
+       the variables here gives light mode its own readable winter palette. */
+    html.ptr29-light-theme.ptr29-christmas {
+      color-scheme: light !important;
+      background: #eef4fb !important;
+      --bg: #eef4fb !important;
+      --panel: #ffffff !important;
+      --panel2: #e9f1fa !important;
+      --border: rgba(24, 78, 140, .22) !important;
+      --border-light: rgba(190, 30, 40, .34) !important;
+      --accent: #b91c25 !important;
+      --accent-hover: #93151c !important;
+      --accent2: #1d7a44 !important;
+      --text: #10233d !important;
+      --text-muted: #44618a !important;
+      --text-dim: #6b83a6 !important;
+      --danger: #b91c1c !important;
+      --danger-hover: #991b1b !important;
+      --success: #15803d !important;
+      --warning: #a16207 !important;
+      --composer-bg: #ffffff !important;
+      --composer-surface: #e9f1fa !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas {
+      color: var(--text) !important;
+    }
+    /* The night sky is wrong in daylight: swap in a bright snowy haze. */
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #glass-backdrop {
+      background:
+        radial-gradient(120% 90% at 68% 12%, #eaf3ff 0%, #dbe9fb 44%, #c6dcf5 100%) !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas #gb-scrim {
+      background:
+        radial-gradient(120% 92% at 50% 34%, rgba(244, 250, 255, 0) 42%, rgba(30, 70, 130, .14) 100%),
+        linear-gradient(180deg, rgba(248, 252, 255, .10), rgba(40, 80, 140, .10)) !important;
+    }
+    /* Readable surfaces: frosted white instead of the dark blue glass. */
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas header,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #sidebar,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #online-panel,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #room-bar,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #input-area,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #rooms-header,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #online-header,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #chat-form,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #room-settings-panel,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #mobile-nav,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .modal,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .help-modal-inner,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .context-menu,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .online-menu,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .inbox-popup,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .ag-card {
+      background: linear-gradient(158deg, rgba(255, 255, 255, .88), rgba(232, 242, 252, .84)) !important;
+      border-color: rgba(24, 78, 140, .18) !important;
+      box-shadow: 0 18px 44px rgba(30, 70, 130, .14), inset 0 1px 0 rgba(255, 255, 255, .70) !important;
+      backdrop-filter: blur(12px) saturate(1.15);
+      -webkit-backdrop-filter: blur(12px) saturate(1.15);
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #chat {
+      background:
+        radial-gradient(1000px 60% at 92% 0%, rgba(229, 53, 47, .05), transparent 62%),
+        radial-gradient(900px 55% at 4% 100%, rgba(29, 122, 68, .05), transparent 64%),
+        linear-gradient(160deg, rgba(255, 255, 255, .34), rgba(226, 238, 250, .44)) !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #messages {
+      background: linear-gradient(180deg, rgba(255, 255, 255, .10), rgba(210, 228, 246, .30)) !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #room-info-banner {
+      background: rgba(255, 255, 255, .72) !important;
+      border-color: rgba(24, 78, 140, .18) !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #mobile-nav {
+      border-top: 1px solid rgba(190, 30, 40, .24) !important;
+      box-shadow: 0 -12px 30px rgba(30, 70, 130, .16) !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .msg {
+      background: linear-gradient(155deg, rgba(255, 255, 255, .96), rgba(236, 244, 252, .96)) !important;
+      border-color: rgba(24, 78, 140, .18) !important;
+      color: var(--text) !important;
+      box-shadow: 0 10px 24px rgba(30, 70, 130, .12), inset 0 1px 0 rgba(255, 255, 255, .80) !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .msg.me {
+      background: linear-gradient(135deg, rgba(229, 53, 47, .20), rgba(63, 185, 107, .20)) !important;
+      border-color: rgba(190, 30, 40, .36) !important;
+      box-shadow: 0 10px 26px rgba(190, 30, 40, .14), inset 0 1px 0 rgba(255, 255, 255, .60) !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .msg.reply { border-left: 3px solid #b91c25 !important; }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .msg.image-msg,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .link-preview-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, .96), rgba(232, 242, 252, .96)) !important;
+      border-color: rgba(24, 78, 140, .18) !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .msg img.msg-image {
+      border-color: rgba(190, 30, 40, .24) !important;
+      background: #f3f8fd !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .receipts { color: #44618a !important; }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .msg.me .receipts { color: #33496b !important; }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .room,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .file-attachment,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .reaction-pill,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .msg-actions,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .ui-choice,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .chip,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #user-avatar-preview {
+      background: rgba(255, 255, 255, .82) !important;
+      border-color: rgba(24, 78, 140, .18) !important;
+      color: var(--text) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .70) !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .room:hover,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .online-item:hover {
+      background: rgba(229, 53, 47, .08) !important;
+      border-color: rgba(190, 30, 40, .30) !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .online-menu button:hover { background: rgba(229, 53, 47, .10) !important; }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .room.active {
+      background: linear-gradient(135deg, #c8202a, #8f1620) !important;
+      border-color: rgba(229, 53, 47, .55) !important;
+      box-shadow: 0 0 20px rgba(190, 30, 40, .30), inset 0 1px 0 rgba(255, 220, 220, .30) !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .room.active .room-name,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .room.active .room-meta { color: #fff !important; }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas input,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas select,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas textarea,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #text,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #username,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #avatar,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #mobile-username,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #people-search,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #search-messages-input,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #mobile-search-input,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #passkey-join-input {
+      background: rgba(255, 255, 255, .96) !important;
+      border-color: rgba(24, 78, 140, .22) !important;
+      color: var(--text) !important;
+      -webkit-text-fill-color: var(--text) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .80) !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas input::placeholder,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas textarea::placeholder { color: #6b83a6 !important; }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas input:focus,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas select:focus,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas textarea:focus {
+      border-color: rgba(190, 30, 40, .55) !important;
+      box-shadow: 0 0 0 2px rgba(190, 30, 40, .14) !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas button.secondary,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #emoji-btn,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #file-btn,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #image-btn {
+      background: rgba(255, 255, 255, .92) !important;
+      border: 1px solid rgba(24, 78, 140, .22) !important;
+      color: #10233d !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas button.secondary:hover,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #emoji-btn:hover,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #file-btn:hover,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #image-btn:hover {
+      background: rgba(232, 242, 252, .98) !important;
+      border-color: rgba(190, 30, 40, .40) !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #send-btn {
+      background: linear-gradient(135deg, #c8202a, #8f1620) !important;
+      color: #fff !important;
+      box-shadow: 0 4px 14px rgba(190, 30, 40, .26), inset 0 1px 0 rgba(255, 210, 210, .40) !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #send-btn:hover {
+      background: linear-gradient(135deg, #dd2b34, #a81a24) !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #reply-preview-bar {
+      background: rgba(229, 53, 47, .14) !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .mention,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .msg.me .mention {
+      color: #93151c !important;
+      background: rgba(229, 53, 47, .14) !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .mention.mention-me {
+      color: #6f0d13 !important;
+      background: rgba(229, 53, 47, .24) !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .msg-content a.safe-link,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .msg.me .msg-content a.safe-link {
+      color: #93151c !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .msg-content a.safe-link:hover {
+      color: #6f0d13 !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .sys,
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas #typing { color: #44618a !important; }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .banner-view-btn {
+      color: #93151c !important;
+      border-color: rgba(190, 30, 40, .40) !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .banner-view-btn:hover {
+      background: #b91c25 !important;
+      color: #fff !important;
+      border-color: #b91c25 !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas mark.search-hit {
+      background: rgba(229, 53, 47, .30) !important;
+      color: #10233d !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas mark.search-hit.active {
+      background: #c8202a !important;
+      color: #fff !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .modal-overlay {
+      background: rgba(16, 35, 61, .42) !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .ag-overlay {
+      background: radial-gradient(90% 80% at 50% 38%, rgba(240, 248, 255, .34), rgba(16, 35, 61, .56)) !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas body.ptr29-christmas .toast {
+      background: rgba(255, 255, 255, .97) !important;
+      border-color: rgba(24, 78, 140, .26) !important;
+      color: var(--text) !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas .brand-name { text-shadow: 0 0 16px rgba(190, 30, 40, .20); }
+    html.ptr29-light-theme.ptr29-christmas .bn-accent { color: #b91c25 !important; }
+    html.ptr29-light-theme.ptr29-christmas .brand svg { filter: drop-shadow(0 0 8px rgba(190, 30, 40, .32)); }
+    html.ptr29-light-theme.ptr29-christmas #christmas-btn {
+      box-shadow: 0 0 14px rgba(190, 30, 40, .26);
+    }
+    html.ptr29-light-theme.ptr29-christmas ::-webkit-scrollbar-track { background: rgba(224, 236, 248, .80); }
+    html.ptr29-light-theme.ptr29-christmas ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #e5352f, #3fb96b);
+    }
+    /* The "snowy daylight" notice card */
+    html.ptr29-light-theme.ptr29-christmas #xmas-notice .xmas-notice-card {
+      background:
+        radial-gradient(120% 90% at 50% -10%, rgba(229, 53, 47, .14), transparent 60%),
+        linear-gradient(158deg, rgba(255, 255, 255, .98), rgba(233, 243, 253, .98)) !important;
+      border: 1px solid rgba(190, 30, 40, .32) !important;
+      box-shadow: 0 22px 60px rgba(30, 70, 130, .24), 0 0 0 1px rgba(63, 185, 107, .10) inset !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas #xmas-notice h3 { color: #93151c !important; text-shadow: none; }
+    html.ptr29-light-theme.ptr29-christmas #xmas-notice p { color: #24405f !important; }
+    html.ptr29-light-theme.ptr29-christmas #xmas-notice .xmas-notice-list li {
+      background: rgba(229, 53, 47, .10) !important;
+      border-color: rgba(190, 30, 40, .22) !important;
+      color: #10233d !important;
+    }
+    html.ptr29-light-theme.ptr29-christmas #xmas-notice .xmas-notice-list strong { color: #93151c !important; }
+    html.ptr29-light-theme.ptr29-christmas #xmas-notice .xmas-notice-foot { color: #44618a !important; }
+    html.ptr29-light-theme.ptr29-christmas #xmas-notice .xmas-notice-actions button {
+      background: linear-gradient(180deg, #dd2b34, #8f1620) !important; color: #fff !important;
+    }
+
+    /* ── the seasonal canvas replaces the glass waves ───────────────────── */
+    html.ptr29-christmas body.ptr29-christmas #glass-backdrop {
+      display: block !important;
+      background:
+        radial-gradient(120% 90% at 62% 14%, #10294f 0%, #071531 46%, #03081a 100%) !important;
+    }
+    html.ptr29-christmas #gb-static,
+    html.ptr29-christmas #gb-canvas { display: none !important; }
+    html.ptr29-christmas #gb-scrim {
+      background:
+        radial-gradient(120% 92% at 50% 34%, rgba(4, 10, 24, 0) 38%, rgba(2, 6, 16, .58) 100%),
+        linear-gradient(180deg, rgba(4, 10, 24, .10), rgba(4, 10, 24, .32)) !important;
+    }
+    #christmas-backdrop {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity .8s ease;
+    }
+    #christmas-backdrop.on { opacity: 1; }
+    #xmas-canvas { width: 100%; height: 100%; display: block; }
+
+    /* ── translucent frosted-glass surfaces ─────────────────────────────── */
+    html.ptr29-christmas body.ptr29-christmas header,
+    html.ptr29-christmas body.ptr29-christmas #sidebar,
+    html.ptr29-christmas body.ptr29-christmas #online-panel,
+    html.ptr29-christmas body.ptr29-christmas #room-bar,
+    html.ptr29-christmas body.ptr29-christmas #input-area,
+    html.ptr29-christmas body.ptr29-christmas #rooms-header,
+    html.ptr29-christmas body.ptr29-christmas #online-header,
+    html.ptr29-christmas body.ptr29-christmas #chat-form,
+    html.ptr29-christmas body.ptr29-christmas #room-settings-panel,
+    html.ptr29-christmas body.ptr29-christmas #mobile-nav,
+    html.ptr29-christmas body.ptr29-christmas .modal,
+    html.ptr29-christmas body.ptr29-christmas .help-modal-inner,
+    html.ptr29-christmas body.ptr29-christmas .context-menu,
+    html.ptr29-christmas body.ptr29-christmas .online-menu,
+    html.ptr29-christmas body.ptr29-christmas .inbox-popup,
+    html.ptr29-christmas body.ptr29-christmas .ag-card {
+      background: linear-gradient(158deg, rgba(18, 34, 66, .80), rgba(6, 12, 28, .72)) !important;
+      border-color: rgba(120, 180, 255, .24) !important;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, .48), inset 0 1px 0 rgba(150, 200, 255, .10) !important;
+      backdrop-filter: blur(12px) saturate(1.25);
+      -webkit-backdrop-filter: blur(12px) saturate(1.25);
+    }
+    html.ptr29-christmas body.ptr29-christmas #chat {
+      background:
+        radial-gradient(1000px 60% at 92% 0%, rgba(229, 53, 47, .055), transparent 62%),
+        radial-gradient(900px 55% at 4% 100%, rgba(63, 185, 107, .06), transparent 64%),
+        linear-gradient(160deg, rgba(12, 26, 54, .42), rgba(3, 7, 18, .60)) !important;
+    }
+    html.ptr29-christmas body.ptr29-christmas #messages {
+      background: linear-gradient(180deg, rgba(4, 10, 24, .06), rgba(4, 10, 24, .36)) !important;
+    }
+    html.ptr29-christmas body.ptr29-christmas #room-info-banner {
+      background: rgba(14, 28, 56, .58) !important;
+      border-color: rgba(120, 180, 255, .20) !important;
+    }
+    html.ptr29-christmas body.ptr29-christmas #mobile-nav {
+      border-top: 1px solid rgba(255, 96, 96, .26) !important;
+      box-shadow: 0 -12px 30px rgba(0, 0, 0, .45) !important;
+    }
+
+    /* ── message bubbles ────────────────────────────────────────────────── */
+    html.ptr29-christmas body.ptr29-christmas .msg {
+      background: linear-gradient(155deg, rgba(20, 38, 74, .80), rgba(8, 16, 36, .86)) !important;
+      border-color: rgba(120, 180, 255, .24) !important;
+      color: var(--text) !important;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .055) !important;
+    }
+    html.ptr29-christmas body.ptr29-christmas .msg.me {
+      background: linear-gradient(135deg, rgba(229, 53, 47, .34), rgba(63, 185, 107, .30)) !important;
+      border-color: rgba(255, 120, 110, .48) !important;
+      box-shadow: 0 10px 30px rgba(190, 30, 40, .16), inset 0 1px 0 rgba(255, 220, 220, .18) !important;
+    }
+    html.ptr29-christmas body.ptr29-christmas .msg.reply { border-left: 3px solid #e5352f !important; }
+    html.ptr29-christmas body.ptr29-christmas .msg.image-msg,
+    html.ptr29-christmas body.ptr29-christmas .link-preview-card {
+      background: linear-gradient(155deg, rgba(18, 34, 66, .82), rgba(6, 12, 28, .88)) !important;
+      border-color: rgba(120, 180, 255, .24) !important;
+    }
+    html.ptr29-christmas body.ptr29-christmas .msg img.msg-image {
+      border-color: rgba(255, 96, 96, .28) !important;
+      background: #050b1c !important;
+    }
+    html.ptr29-christmas body.ptr29-christmas .receipts { color: #a8bede !important; }
+    html.ptr29-christmas body.ptr29-christmas .msg.me .receipts { color: rgba(240, 248, 255, .82) !important; }
+
+    /* ── rooms, inputs, chips, menus ────────────────────────────────────── */
+    html.ptr29-christmas body.ptr29-christmas .room,
+    html.ptr29-christmas body.ptr29-christmas .file-attachment,
+    html.ptr29-christmas body.ptr29-christmas .reaction-pill,
+    html.ptr29-christmas body.ptr29-christmas .msg-actions,
+    html.ptr29-christmas body.ptr29-christmas .ui-choice,
+    html.ptr29-christmas body.ptr29-christmas .chip,
+    html.ptr29-christmas body.ptr29-christmas #user-avatar-preview {
+      background: rgba(20, 38, 74, .62) !important;
+      border-color: rgba(120, 180, 255, .22) !important;
+      color: var(--text) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05) !important;
+    }
+    html.ptr29-christmas body.ptr29-christmas .room:hover {
+      background: rgba(229, 53, 47, .13) !important;
+      border-color: rgba(255, 96, 96, .36) !important;
+    }
+    html.ptr29-christmas body.ptr29-christmas .room.active {
+      background: linear-gradient(135deg, #e5352f, #9c1c22) !important;
+      border-color: rgba(255, 150, 140, .58) !important;
+      box-shadow: 0 0 22px rgba(229, 53, 47, .32), inset 0 1px 0 rgba(255, 220, 210, .30) !important;
+    }
+    html.ptr29-christmas body.ptr29-christmas .reaction-pill.active {
+      background: rgba(229, 53, 47, .22) !important;
+      border-color: #ff6a5a !important;
+      box-shadow: 0 0 0 1px rgba(255, 96, 96, .32) inset !important;
+    }
+    html.ptr29-christmas body.ptr29-christmas .online-item:hover { background: rgba(229, 53, 47, .10) !important; }
+    html.ptr29-christmas body.ptr29-christmas .online-menu button:hover { background: rgba(229, 53, 47, .12) !important; }
+
+    html.ptr29-christmas body.ptr29-christmas input,
+    html.ptr29-christmas body.ptr29-christmas select,
+    html.ptr29-christmas body.ptr29-christmas textarea,
+    html.ptr29-christmas body.ptr29-christmas #text,
+    html.ptr29-christmas body.ptr29-christmas #username,
+    html.ptr29-christmas body.ptr29-christmas #avatar,
+    html.ptr29-christmas body.ptr29-christmas #mobile-username,
+    html.ptr29-christmas body.ptr29-christmas #people-search,
+    html.ptr29-christmas body.ptr29-christmas #search-messages-input,
+    html.ptr29-christmas body.ptr29-christmas #mobile-search-input,
+    html.ptr29-christmas body.ptr29-christmas #passkey-join-input {
+      background: rgba(6, 14, 32, .62) !important;
+      border-color: rgba(120, 180, 255, .28) !important;
+      color: var(--text) !important;
+      -webkit-text-fill-color: var(--text) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04) !important;
+    }
+    html.ptr29-christmas body.ptr29-christmas input::placeholder,
+    html.ptr29-christmas body.ptr29-christmas textarea::placeholder { color: #8ba3c8 !important; }
+    html.ptr29-christmas body.ptr29-christmas input:focus,
+    html.ptr29-christmas body.ptr29-christmas select:focus,
+    html.ptr29-christmas body.ptr29-christmas textarea:focus {
+      border-color: rgba(255, 96, 96, .55) !important;
+      box-shadow: 0 0 0 2px rgba(229, 53, 47, .14) !important;
+    }
+
+    html.ptr29-christmas body.ptr29-christmas button.secondary,
+    html.ptr29-christmas body.ptr29-christmas #emoji-btn,
+    html.ptr29-christmas body.ptr29-christmas #file-btn,
+    html.ptr29-christmas body.ptr29-christmas #image-btn {
+      background: rgba(20, 38, 74, .72) !important;
+      border: 1px solid rgba(120, 180, 255, .28) !important;
+      color: #eef5ff !important;
+    }
+    html.ptr29-christmas body.ptr29-christmas button.secondary:hover,
+    html.ptr29-christmas body.ptr29-christmas #emoji-btn:hover,
+    html.ptr29-christmas body.ptr29-christmas #file-btn:hover,
+    html.ptr29-christmas body.ptr29-christmas #image-btn:hover {
+      background: rgba(34, 60, 108, .84) !important;
+      border-color: rgba(255, 96, 96, .48) !important;
+    }
+    html.ptr29-christmas body.ptr29-christmas #send-btn {
+      /* Kept dark enough that the white label clears 4.5:1 on both stops. */
+      background: linear-gradient(135deg, #c8202a, #8f1620) !important;
+      color: #fff !important;
+      box-shadow: 0 0 22px rgba(229, 53, 47, .32), inset 0 1px 0 rgba(255, 220, 210, .45) !important;
+    }
+    html.ptr29-christmas body.ptr29-christmas #send-btn:hover {
+      background: linear-gradient(135deg, #dd2b34, #a81a24) !important;
+    }
+    html.ptr29-christmas body.ptr29-christmas #reply-preview-bar { background: rgba(229, 53, 47, .12) !important; }
+
+    /* ── accents, links, search hits ────────────────────────────────────── */
+    html.ptr29-christmas body.ptr29-christmas .mention,
+    html.ptr29-christmas body.ptr29-christmas .msg.me .mention {
+      color: #ff9c92 !important;
+      background: rgba(229, 53, 47, .14) !important;
+    }
+    html.ptr29-christmas body.ptr29-christmas .mention.mention-me {
+      color: #ffd6d0 !important;
+      background: rgba(255, 96, 96, .28) !important;
+    }
+    html.ptr29-christmas body.ptr29-christmas .msg-content a.safe-link,
+    html.ptr29-christmas body.ptr29-christmas .msg.me .msg-content a.safe-link {
+      color: #ff9c92 !important;
+    }
+    html.ptr29-christmas body.ptr29-christmas .msg-content a.safe-link:hover { color: #ffc4bc !important; }
+    html.ptr29-christmas body.ptr29-christmas .sys,
+    html.ptr29-christmas body.ptr29-christmas #typing { color: #b9cbe8 !important; }
+    html.ptr29-christmas body.ptr29-christmas .banner-view-btn {
+      color: #ff9c92 !important;
+      border-color: rgba(255, 96, 96, .42) !important;
+    }
+    html.ptr29-christmas body.ptr29-christmas .banner-view-btn:hover {
+      background: #e5352f !important;
+      color: #170207 !important;
+      border-color: #e5352f !important;
+    }
+    html.ptr29-christmas body.ptr29-christmas mark.search-hit {
+      background: rgba(255, 96, 96, .36) !important;
+      color: #fff2f0 !important;
+    }
+    html.ptr29-christmas body.ptr29-christmas mark.search-hit.active {
+      background: #ff6a5a !important;
+      color: #170207 !important;
+    }
+
+    /* ── modal scrim + toasts ───────────────────────────────────────────── */
+    html.ptr29-christmas body.ptr29-christmas .modal-overlay {
+      background: rgba(2, 6, 16, .74) !important;
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+    html.ptr29-christmas body.ptr29-christmas .ag-overlay {
+      background: radial-gradient(90% 80% at 50% 38%, rgba(8, 16, 36, .42), rgba(2, 6, 16, .80)) !important;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    html.ptr29-christmas body.ptr29-christmas .toast {
+      background: rgba(18, 34, 66, .92) !important;
+      border-color: rgba(120, 180, 255, .32) !important;
+      color: var(--text) !important;
+    }
+
+    /* ── a little 3D movement in the chrome ─────────────────────────────── */
+    html.ptr29-christmas .brand svg {
+      filter: drop-shadow(0 0 10px rgba(229, 53, 47, .55));
+      animation: xmas-float 6s ease-in-out infinite;
+    }
+    html.ptr29-christmas .brand-name { text-shadow: 0 0 20px rgba(229, 53, 47, .35); }
+    html.ptr29-christmas .bn-accent { color: #ff5a4d !important; }
+    html.ptr29-christmas #christmas-btn {
+      box-shadow: 0 0 18px rgba(229, 53, 47, .35);
+      animation: xmas-bob 3.2s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+    @keyframes xmas-float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50%      { transform: translateY(-2px) rotate(2deg); }
+    }
+    @keyframes xmas-bob {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50%      { transform: translateY(-2px) scale(1.05); }
+    }
+    html.ptr29-christmas ::-webkit-scrollbar { width: 10px; height: 10px; }
+    html.ptr29-christmas ::-webkit-scrollbar-track { background: rgba(4, 10, 24, .65); }
+    html.ptr29-christmas ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #e5352f, #3fb96b);
+      border-radius: 6px;
+    }
+
+    /* ── one-time Christmas update notice ───────────────────────────────── */
+    #xmas-notice .xmas-notice-card {
+      position: relative;
+      max-width: 520px;
+      padding: 26px 26px 20px;
+      text-align: center;
+      /* Must stay scrollable: on short screens the content exceeds the card, and
+         mobile.css relies on .modal { overflow-y:auto } to reveal the CTA. */
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      max-height: 88vh;
+      max-height: 88dvh;
+      background:
+        radial-gradient(120% 90% at 50% -10%, rgba(229, 53, 47, .16), transparent 60%),
+        linear-gradient(158deg, rgba(18, 34, 66, .97), rgba(6, 12, 28, .98)) !important;
+      border: 1px solid rgba(229, 53, 47, .32) !important;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, .7), 0 0 0 1px rgba(120, 180, 255, .16) inset,
+                  0 0 44px rgba(229, 53, 47, .16);
+    }
+    #xmas-notice .xmas-notice-glow {
+      position: absolute;
+      top: 0; left: 50%;
+      width: 240px; height: 96px;
+      margin-left: -120px;
+      background: radial-gradient(closest-side, rgba(255, 90, 80, .28), transparent);
+      pointer-events: none;
+      animation: xmas-notice-pulse 4.5s ease-in-out infinite;
+    }
+    #xmas-notice .xmas-notice-emoji {
+      font-size: 46px;
+      line-height: 1;
+      margin: 2px 0 10px;
+      filter: drop-shadow(0 0 16px rgba(229, 53, 47, .55));
+      animation: xmas-bob 3.2s ease-in-out infinite;
+    }
+    #xmas-notice h3 {
+      margin: 0 0 10px !important;
+      font-size: 22px !important;
+      color: #ffd0c8 !important;
+      text-shadow: 0 0 24px rgba(229, 53, 47, .4);
+    }
+    #xmas-notice p {
+      margin: 0 0 14px;
+      color: rgba(228, 238, 255, .88) !important;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    #xmas-notice .xmas-notice-list {
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+      text-align: left;
+      display: grid;
+      gap: 9px;
+    }
+    #xmas-notice .xmas-notice-list li {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      padding: 9px 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: rgba(226, 238, 255, .92);
+      background: rgba(63, 185, 107, .14);
+      border: 1px solid rgba(120, 180, 255, .20);
+      border-radius: 9px;
+    }
+    #xmas-notice .xmas-notice-list strong { color: #ff9c92; font-weight: 600; }
+    #xmas-notice .xmas-notice-actions { display: flex; justify-content: center; }
+    #xmas-notice .xmas-notice-actions button {
+      width: 100%;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      border: 0;
+      border-radius: 10px;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(180deg, #dd2b34, #8f1620);
+      box-shadow: 0 8px 24px rgba(229, 53, 47, .32);
+      transition: transform .14s ease, box-shadow .14s ease, filter .14s ease;
+    }
+    #xmas-notice .xmas-notice-actions button:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+      box-shadow: 0 11px 28px rgba(229, 53, 47, .42);
+    }
+    #xmas-notice .xmas-notice-actions button:active { transform: translateY(0); }
+    #xmas-notice .xmas-notice-foot {
+      margin: 14px 0 0 !important;
+      font-size: 12.5px !important;
+      color: rgba(196, 216, 240, .78) !important;
+    }
+    #xmas-notice .help-close {
+      position: absolute;
+      top: 10px; right: 12px;
+      z-index: 2;
+    }
+    @keyframes xmas-notice-pulse {
+      0%, 100% { opacity: .55; transform: scale(1); }
+      50%      { opacity: .95; transform: scale(1.08); }
+    }
+    @media (max-width: 540px) {
+      #xmas-notice .xmas-notice-card { padding: 22px 16px 16px; }
+      #xmas-notice .xmas-notice-emoji { font-size: 40px; }
+      #xmas-notice h3 { font-size: 19px !important; }
+      #xmas-notice .xmas-notice-list li { padding: 8px 10px; font-size: 12.5px; }
+    }
+
 /* ── update-available notice ────────────────────────────────────────── */
     #update-notice .update-notice-card {
       max-width: 460px;
